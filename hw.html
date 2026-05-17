@@ -4,395 +4,203 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>TravelZone</title>
+    <title>TravelZone - Your Journey Awaits</title>
     <link rel="icon" href="travel.jpeg">
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            
-        }
-        li{
-            text-decoration: none;
-            color: grey;
-        }
-
-        body {
-            font-family: Arial, sans-serif;
-            /* background-image: url("bgimg.jpg"); */
-        }
-
-        /* Header Section */
-        .header {
-            /* background-image: url("bgimg.jpg"); */
-            /* background-color:rgba(165, 42, 42, 0.768); */
-            background-color: #FFD65A;
-            color: aliceblue;
-            padding: 20px 40px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .header h1 {
-            font-size: 2.5rem;
-        }
-
-        .header nav ul li a {
-            text-decoration: none; /* Removes underline */
-            color: grey; /* Change to your desired color */
-            font-weight: bold;
-        }
-        .header nav ul {
-            list-style: none;
-            display: flex;
-            gap: 20px;
-        }
-
-        .header nav ul li {
-            color: grey;
-            cursor: pointer;
-            transition: color 0.3s ease;
-            text-decoration: none;
-        }
-
-        .header nav ul li:hover {
-            color: white;
-        }
-
-        /* Search Bar */
-        .searchbar {
-            text-align: center;
-            margin: 20px;
-        }
-
-        .searchbar input {
-            width: 80%;
-            padding: 10px;
-            font-size: 1rem;
-            border-radius: 10px;
-            border: 2px solid #ddd;
-        }
-
-        /* Image Section */
-        .fiximg {
-            text-align: center;
-            margin: 20px 0;
-        }
-
-        .fiximg img {
-            max-width: 100%;
-            height: auto;
-            border-radius: 50%;
-            transition: transform 0.3s ease;
-        }
-
-        .fiximg img:hover {
-            transform: scaleX(-1);
-        }
-
-        /* Places Section */
-        #Places {
-            display: flex;
-            justify-content: center;
-            gap: 20px;
-            flex-wrap: wrap;
-            margin: 40px 0;
-        }
-
-        .box {
-            width: 220px;
-            border: 2px solid grey;
-            border-radius: 10px;
-            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-            overflow: hidden;
-            text-align: center;
-            padding: 20px;
-            background-color: #f9f9f9;
-            transition: transform 0.3s ease;
-        }
-
-        .box img {
-            max-width: 100%;
-            height: auto;
-            border-radius: 10px;
-        }
-
-        .box h3 {
-            margin: 10px 0;
-            font-size: 1.5rem;
-            color: #333;
-        }
-        
-        .box p {
-            font-size: 0.9rem;
-            color: grey;
-        }
-
-        .box:hover {
-            transform: translateY(-10px);
-        }
-
-        /* Table Section */
-        .table {
-            margin: 40px 0;
-            text-align: center;
-        }
-
-        .table table {
-            width: 100%;
-            border-collapse: collapse;
-        }
-
-        .table td,
-        .table th {
-            padding: 12px;
-            border: 1px solid #ddd;
-        }
-
-        .table th {
-            background-color: rgb(184, 183, 183);
-        }
-
-        .table tr:nth-child(even) {
-            background-color: #f5f5f5;
-        }
-
-        /* About Section */
-        #about {
-            text-align: center;
-            padding: 40px;
-            background-color: #f4f4f4;
-            border-radius: 10px;
-            margin: 40px 0;
-        }
-
-        .about h1 {
-            margin-bottom: 20px;
-            color: #333;
-        }
-
-        .about p {
-            color: grey;
-            font-size: 1rem;
-        }
-
-        /* Reservation Form */
-        .reservation-form {
-            max-width: 500px;
-            margin: 40px auto;
-            background-color: rgba(223, 214, 107, 0.8);
-            padding: 20px;
-            border-radius: 10px;
-            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-        }
-
-        .reservation-form input,
-        .reservation-form button {
-            width: 100%;
-            padding: 12px;
-            margin: 10px 0;
-            font-size: 1rem;
-            border-radius: 5px;
-            border: 2px solid #ddd;
-        }
-
-        .reservation-form button {
-            background-color: #A0A0A0;
-            color: white;
-            font-weight: bold;
-            cursor: pointer;
-            transition: background-color 0.3s ease;
-        }
-
-        .reservation-form button:hover {
-            background-color: #A1DA52;
-        }
-
-        /* Footer Section */
-        footer {
-            /* background-image: url("bgimg.jpg"); */
-            background-color: #FFD65A;
-            color: grey;
-            padding: 40px;
-            text-align: center;
-        }
-
-        footer h4 {
-            margin-bottom: 20px;
-            font-size: 1.5rem;
-        }
-
-        footer p {
-            font-size: 1rem;
-            margin: 5px 0;
-        }
-
-        /* Google Map */
-        .mapouter {
-            padding: 20px;
-            text-align: center;
-        }
-
-        .gmap_canvas {
-            overflow: hidden;
-            background: none;
-            width: 100%;
-            height: 400px;
-        }
-
-        .gmap_iframe {
-            width: 100%;
-            height: 400px;
-            border: none;
-        }
-
-        /* Responsive Design */
-        @media (max-width: 768px) {
-            .header nav ul {
-                flex-direction: column;
-                gap: 10px;
-                align-items: center;
-            }
-
-            .Places {
-                flex-direction: column;
-                align-items: center;
-            }
-
-            .table table {
-                font-size: 0.9rem;
-            }
-        }
-    </style>
-    <script >  alert("HI! WELCOME TO TRAVELZONE");</script>
-   
+    <link rel="stylesheet" href="styles.css">
 </head>
 
 <body>
-
-    <div class="header">
-        <h1>TravelZone</h1>
+    <!-- Header Section -->
+    <header class="header">
+        <h1>✈️ TravelZone</h1>
         <nav>
             <ul>
-                <li><a href="#">Home |</a></li>
-                <li><a href="#places">Places |</a></li>
-                <li><a href="#about">About Us |</a></li>
-                <li><a href="#reservation-form">Reservation |</a></li>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#places">Places</a></li>
+                <li><a href="#flights">Flights</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#reservation-form">Reserve</a></li>
             </ul>
         </nav>
-    </div>
+    </header>
 
-    <div class="searchbar">
-        <input placeholder="Search for destinations...">
-    </div>
+    <!-- Home Section -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h2>Discover Your Next Adventure</h2>
+            <p>Explore amazing destinations around the world</p>
+        </div>
+    </section>
 
-    <div class="fiximg">
+    <!-- Search Bar Section -->
+    <section class="searchbar">
+        <input type="text" id="searchInput" placeholder="🔍 Search for destinations...">
+    </section>
+
+    <!-- Featured Image Section -->
+    <section class="fiximg">
         <img src="aeroplane.png" alt="Travel Logo" />
-    </div>
+    </section>
 
-    <div id="Places">
-        <div class="box">
-            <img src="australia.jpg" alt="Australia" />
-            <h3>AUSTRALIA</h3>
-            <p>Explore the land down under with amazing beaches, wildlife, and culture.</p>
+    <!-- Destinations Section -->
+    <section id="places" class="places-section">
+        <h2 class="section-title">Popular Destinations</h2>
+        <div id="Places" class="places-container">
+            <div class="box" data-destination="australia">
+                <img src="australia.jpg" alt="Australia" />
+                <h3>AUSTRALIA</h3>
+                <p>Explore the land down under with amazing beaches, wildlife, and culture.</p>
+                <button class="explore-btn">Explore</button>
+            </div>
+            <div class="box" data-destination="japan">
+                <img src="japan.jpg" alt="Japan" />
+                <h3>JAPAN</h3>
+                <p>Experience the rich history and modern wonders of the Land of the Rising Sun.</p>
+                <button class="explore-btn">Explore</button>
+            </div>
+            <div class="box" data-destination="china">
+                <img src="china.jpeg" alt="China" />
+                <h3>CHINA</h3>
+                <p>Delve into China's rich culture, history, and stunning landmarks like the Great Wall.</p>
+                <button class="explore-btn">Explore</button>
+            </div>
+            <div class="box" data-destination="singapore">
+                <img src="sing.jpeg" alt="Singapore" />
+                <h3>SINGAPORE</h3>
+                <p>Discover the vibrant city-state, known for its clean streets and futuristic skyline.</p>
+                <button class="explore-btn">Explore</button>
+            </div>
         </div>
-        <div class="box">
-            <img src="japan.jpg" alt="Japan" />
-            <h3>JAPAN</h3>
-            <p>Experience the rich history and modern wonders of the Land of the Rising Sun.</p>
+    </section>
+
+    <!-- Flights Section -->
+    <section id="flights" class="flights-section">
+        <h2 class="section-title">Flight Details</h2>
+        <p class="section-subtitle">Economy Class Pricing from Delhi</p>
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>From</th>
+                        <th>To</th>
+                        <th>Airline</th>
+                        <th>Departure</th>
+                        <th>Duration</th>
+                        <th>Price</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Delhi (IGI)</td>
+                        <td>Shanghai</td>
+                        <td>Singapore Airlines</td>
+                        <td>6:00 AM</td>
+                        <td>8 hrs</td>
+                        <td>₹46,000</td>
+                    </tr>
+                    <tr>
+                        <td>Delhi (IGI)</td>
+                        <td>Tokyo</td>
+                        <td>Air India</td>
+                        <td>1:00 PM</td>
+                        <td>11 hrs 55 min</td>
+                        <td>₹62,128</td>
+                    </tr>
+                    <tr>
+                        <td>Delhi (IGI)</td>
+                        <td>Sydney</td>
+                        <td>Malaysia Airlines</td>
+                        <td>10:00 PM</td>
+                        <td>42 hrs 40 min</td>
+                        <td>₹73,018</td>
+                    </tr>
+                    <tr>
+                        <td>Delhi (IGI)</td>
+                        <td>Singapore</td>
+                        <td>Singapore Airlines</td>
+                        <td>5:00 AM</td>
+                        <td>7 hrs 40 min</td>
+                        <td>₹29,250</td>
+                    </tr>
+                </tbody>
+            </table>
         </div>
-        <div class="box">
-            <img src="china.jpeg" alt="China" />
-            <h3>CHINA</h3>
-            <p>Delve into China's rich culture, history, and stunning landmarks like the Great Wall.</p>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about-section">
+        <h2>About TravelZone</h2>
+        <p>We are TravelZone, your trusted partner for all travel-related needs. Whether you're planning a relaxing vacation or an adventurous journey, we have you covered with the best flight options, vacation packages, and expert travel guidance!</p>
+        <div class="features">
+            <div class="feature">
+                <span class="feature-icon">🏆</span>
+                <h3>Best Deals</h3>
+            </div>
+            <div class="feature">
+                <span class="feature-icon">🛡️</span>
+                <h3>Secure Booking</h3>
+            </div>
+            <div class="feature">
+                <span class="feature-icon">🤝</span>
+                <h3>24/7 Support</h3>
+            </div>
         </div>
-        <div class="box">
-            <img src="sing.jpeg" alt="Singapore" />
-            <h3>SINGAPORE</h3>
-            <p>Discover the vibrant city-state, known for its clean streets and futuristic skyline.</p>
+    </section>
+
+    <!-- Reservation Section -->
+    <section class="reservation-section">
+        <div id="reservation-form" class="reservation-form">
+            <h2>Make Your Reservation</h2>
+            <form id="reservationForm">
+                <div class="form-group">
+                    <label for="fullName">Full Name</label>
+                    <input type="text" id="fullName" placeholder="Enter your full name" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" placeholder="Enter your email" required>
+                </div>
+                <div class="form-group">
+                    <label for="destination">Destination</label>
+                    <input type="text" id="destination" placeholder="Where do you want to go?" required>
+                </div>
+                <div class="form-group">
+                    <label for="date">Travel Date</label>
+                    <input type="date" id="date" required>
+                </div>
+                <button type="submit" class="submit-btn">Reserve Now</button>
+            </form>
+            <div id="successMessage" class="success-message" style="display: none;">
+                ✓ Reservation submitted successfully! We'll contact you soon.
+            </div>
         </div>
-    </div>
+    </section>
 
-    <div class="table">
-        <p>Flight details per person(For economy class):</p>
-        <table>
-            <thead>
-                <tr>
-                    <th>FROM</th>
-                    <th>TO</th>
-                    <th>FLIGHT NAME</th>
-                    <th>DEPARTURE TIME</th>
-                    <th>TRAVEL HOURS</th>
-                    <th>PRICE PER HEAD</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td>Indira Gandhi International Airport</td>
-                    <td>Shanghai-Pu Dong, China</td>
-                    <td>Singapore Airlines</td>
-                    <td>6:00 AM (IST)</td>
-                    <td>8 hrs</td>
-                    <td>₹46,000</td>
-                </tr>
-                <tr>
-                    <td>Indira Gandhi International Airport</td>
-                    <td>Tokyo - Narita, Japan</td>
-                    <td>Air India</td>
-                    <td>1:00 PM</td>
-                    <td>11 hrs 55 min</td>
-                    <td>₹62,128</td>
-                </tr>
-                <tr>
-                    <td>Indira Gandhi International Airport</td>
-                    <td>Sydney, Australia</td>
-                    <td>Malaysia Airlines</td>
-                    <td>10:00 PM</td>
-                    <td>42 hrs 40 min</td>
-                    <td>₹73,018</td>
-                </tr>
-                <tr>
-                    <td>Indira Gandhi International Airport</td>
-                    <td>Singapore</td>
-                    <td>Singapore Airlines</td>
-                    <td>5:00 AM</td>
-                    <td>7 hrs 40 min</td>
-                    <td>₹29,250</td>
-                </tr>
-            </tbody>
-        </table>
-    </div>
-
-    <div id="about">
-        <h1>About Us</h1>
-        <p>We are TravelZone, your go-to source for all travel-related needs. Whether you're planning a relaxing vacation or an adventurous journey, we have you covered with the best flight options, vacation packages, and more!</p>
-    </div>
-
-    <div id="reservation-form" class="reservation-form">
-        <h2>Make a Reservation</h2>
-        <form>
-            <input type="text" placeholder="Full Name">
-            <input type="email" placeholder="Email Address">
-            <input type="text" placeholder="Destination">
-            <button type="submit">Reserve Now</button>
-        </form>
-    </div>
-
-    <div class="mapouter">
-        <div class="gmap_canvas">
-            <iframe class="gmap_iframe" src="https://maps.google.com/maps?q=Indira%20Gandhi%20International%20Airport&t=&z=13&ie=UTF8&iwloc=&output=embed" frameborder="0" scrolling="no"></iframe>
+    <!-- Map Section -->
+    <section class="map-section">
+        <h2 class="section-title">Find Us</h2>
+        <div class="mapouter">
+            <div class="gmap_canvas">
+                <iframe class="gmap_iframe" src="https://maps.google.com/maps?q=Indira%20Gandhi%20International%20Airport&t=&z=13&ie=UTF8&iwloc=&output=embed" frameborder="0" scrolling="no"></iframe>
+            </div>
         </div>
-    </div>
+    </section>
 
+    <!-- Footer Section -->
     <footer>
-        <h4>TravelZone</h4>
-        <p>&copy; 2025 All Rights Reserved</p>
-        <p>Find Us on Social Media</p>
+        <div class="footer-content">
+            <h4>TravelZone</h4>
+            <p>&copy; 2025 All Rights Reserved</p>
+            <p>Follow us on social media for exclusive travel deals!</p>
+            <div class="social-links">
+                <a href="#">Facebook</a> | 
+                <a href="#">Instagram</a> | 
+                <a href="#">Twitter</a>
+            </div>
+        </div>
     </footer>
-    
 
+    <script src="script.js"></script>
 </body>
 
 </html>
